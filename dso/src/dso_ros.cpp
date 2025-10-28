@@ -19,8 +19,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 
-std::string calib = "./calibration/camera.txt";
-std::string vignetteFile = "./calibration/resized_vignette.png";
+std::string calib = "../calibration/camera.txt";
+std::string vignetteFile = "./calibration/vignette.png";
 std::string gammaFile = "./calibration/pcalib.txt";
 
 using namespace dso;
@@ -141,8 +141,11 @@ int main(int argc, char ** argv)
     vidCb(msg);
   };
 
+  // auto sub = node->create_subscription<sensor_msgs::msg::Image>(
+  //     topic, callback, rmw_qos_profile_default);
+
   auto sub = node->create_subscription<sensor_msgs::msg::Image>(
-      topic, callback, rmw_qos_profile_default);
+    topic, rclcpp::SensorDataQoS(), callback);
 
   rclcpp::spin(node);
   rclcpp::shutdown();
